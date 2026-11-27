@@ -1,0 +1,7 @@
+{
+  "name": "datovka-skill",
+  "owner": { "name": "kink80" },
+  "plugins": [
+    { "name": "datova-schranka", "source": "./", "description": "Czech data box (datová schránka) reader with pluggable identity providers" }
+  ]
+}

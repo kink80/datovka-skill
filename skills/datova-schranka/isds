@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Entry point: makes sure the pinned Lightpanda binary and npm deps are present, then runs isds.mjs.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export ISDS_HOME="${ISDS_HOME:-$HOME/.isds}"
+mkdir -p "$ISDS_HOME/bin" && chmod 700 "$ISDS_HOME"
+
+command -v node >/dev/null || { echo "node (>= 22) is required" >&2; exit 1; }
+
+LP_VERSION=1.0.5
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64)  LP_ASSET=lightpanda-aarch64-macos; LP_SHA=eec3781086ee512320a04b036f092806a8a959944ea78fc8f4fe7dfe215a84b4 ;;
+  Darwin-x86_64) LP_ASSET=lightpanda-x86_64-macos;  LP_SHA=2b75c9fee5c36d5d840f7938df6a532074bec03bf0485c3130b28597999a66fe ;;
+  *) echo "unsupported platform $(uname -sm) — add its Lightpanda asset + sha256 here" >&2; exit 1 ;;
+esac
+export ISDS_LIGHTPANDA="$ISDS_HOME/bin/lightpanda-$LP_VERSION"
+if [ ! -x "$ISDS_LIGHTPANDA" ]; then
+  curl -fsSL -o "$ISDS_LIGHTPANDA.tmp" "https://github.com/lightpanda-io/browser/releases/download/$LP_VERSION/$LP_ASSET"
+  echo "$LP_SHA  $ISDS_LIGHTPANDA.tmp" | shasum -a 256 -c - >/dev/null || { rm -f "$ISDS_LIGHTPANDA.tmp"; echo "Lightpanda checksum mismatch" >&2; exit 1; }
+  chmod +x "$ISDS_LIGHTPANDA.tmp" && mv "$ISDS_LIGHTPANDA.tmp" "$ISDS_LIGHTPANDA"
+fi
+
+[ -d "$HERE/node_modules" ] || (cd "$HERE" && npm ci --silent --no-audit --no-fund >&2)
+
+exec node "$HERE/isds.mjs" "$@"

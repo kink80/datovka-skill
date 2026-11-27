@@ -1,0 +1,18 @@
+# datová schránka login config (~/.isds/config). Only you should be able to read this file.
+
+# Identity provider = a file name in providers/ (without .mjs): csas, password
+ISDS_PROVIDER=csas
+
+# Data box ID to open when your identity has access to several boxes.
+# Leave empty to be asked at login.
+ISDS_BOX=
+
+# --- csas: Česká spořitelna bank identity (confirmed in the George app) ---
+# Username or client number you type on the ČS login page
+CS_USER=
+# Date of birth, DD.MM.YYYY (ČS asks for day and month)
+CS_DOB=
+
+# --- password: datovka username + password (untested) ---
+ISDS_USER=
+ISDS_PASS=

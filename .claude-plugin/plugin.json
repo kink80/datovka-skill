@@ -1,0 +1,5 @@
+{
+  "name": "datova-schranka",
+  "version": "0.1.0",
+  "description": "Log into a Czech data box (datová schránka) with bank identity via a headless Lightpanda browser; list, read and download messages. Identity providers are pluggable."
+}

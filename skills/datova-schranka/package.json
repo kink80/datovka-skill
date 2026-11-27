@@ -1,0 +1,10 @@
+{
+  "name": "isds",
+  "version": "0.1.0",
+  "description": "datova schranka login + reader via Lightpanda",
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  },
+  "private": true
+}
