@@ -32,7 +32,7 @@ Other banks, eObčanka, MojeID and NIA ID go through the same Identita občana p
 
 ## Install
 
-Requirements: macOS (arm64 or x86_64), Node.js 22+, Claude Code.
+Requirements: macOS (arm64 or x86_64) or Linux (x86_64), Node.js 22+, Claude Code.
 
 ```sh
 claude plugin marketplace add kink80/datovka-skill
