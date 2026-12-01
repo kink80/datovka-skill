@@ -11,6 +11,7 @@ LP_VERSION=1.0.5
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)  LP_ASSET=lightpanda-aarch64-macos; LP_SHA=eec3781086ee512320a04b036f092806a8a959944ea78fc8f4fe7dfe215a84b4 ;;
   Darwin-x86_64) LP_ASSET=lightpanda-x86_64-macos;  LP_SHA=2b75c9fee5c36d5d840f7938df6a532074bec03bf0485c3130b28597999a66fe ;;
+  Linux-x86_64)  LP_ASSET=lightpanda-x86_64-linux;  LP_SHA=0ec21fa4867ab9e82b35285ff4ab0e7336c6c1d89f26fe991f27d73c8a678bd7 ;;
   *) echo "unsupported platform $(uname -sm) — add its Lightpanda asset + sha256 here" >&2; exit 1 ;;
 esac
 export ISDS_LIGHTPANDA="$ISDS_HOME/bin/lightpanda-$LP_VERSION"
